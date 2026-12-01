@@ -1,1 +1,1 @@
-Cashtrackr Laravel: insertar usuarios a la base de datos y evitar duplicados
+Cashtrackr Laravel: verificación de cuentas

@@ -47,10 +47,10 @@ class SignupRequest extends FormRequest
             'password' => ['required', 'confirmed',
                 Password::min(4)
                     ->letters()
-                    ->mixedCase()
-                    ->symbols()
-                    ->numbers()
-                    ->uncompromised(),
+//                    ->mixedCase()
+//                    ->symbols()
+//                    ->numbers()
+//                    ->uncompromised(),
             ],
         ];
     }
