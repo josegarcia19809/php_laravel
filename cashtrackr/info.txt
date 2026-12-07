@@ -1,1 +1,5 @@
-Cashtrackr Laravel: verificación de cuentas
+Cashtrackr Laravel: autenticación y login de usuarios
+
+
+ php artisan serve
+ npm run build

@@ -6,12 +6,7 @@
 @section('auth-content')
     <div class="mt-8 space-y-6">
         @if(session('success'))
-            <div class="flex gap-3 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900" role="status">
-                <svg class="mt-0.5 size-5 shrink-0 text-emerald-600" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.25 7.31a1 1 0 0 1-1.42-.004l-3.75-3.84a1 1 0 1 1 1.43-1.398l3.04 3.113 6.54-6.596a1 1 0 0 1 1.404.001Z" clip-rule="evenodd" />
-                </svg>
-                <p class="text-sm leading-6 font-medium">{{ session('success') }}</p>
-            </div>
+            <x-alert :message="session('success')"/>
         @endif
 
         <section class="rounded-xl border border-slate-200 bg-slate-50 p-6" aria-labelledby="welcome-title">
