@@ -1,4 +1,4 @@
-Cashtrackr Laravel: autenticación y login de usuarios
+Cashtrackr Laravel: Testing - Añadiendo Testing con Pest al Registro de Usuarios
 
 
  php artisan serve
