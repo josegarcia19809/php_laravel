@@ -97,6 +97,19 @@
         letter-spacing: -.035em;
     }
 
+    .dashboard-main {
+        max-width: none;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+
+    .dashboard-main h1 {
+        color: #0f172a;
+    }
+
     form {
         margin-top: 1.5rem !important;
         --tw-space-y-reverse: 0;

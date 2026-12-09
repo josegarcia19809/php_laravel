@@ -2,5 +2,5 @@
 
 
 @error($field)
-<p class="text-red-600"> {{$message}}</p>
+<p class="text-sm font-medium text-red-600" role="alert">{{$message}}</p>
 @enderror

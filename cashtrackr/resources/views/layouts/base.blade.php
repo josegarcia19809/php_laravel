@@ -12,17 +12,20 @@
     @if (file_exists(public_path('build/manifest.json')) || file_exists(public_path('hot')))
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     @endif
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
 </head>
 <body>
 
 <header class="bg-purple-950 py-5">
-    <div class="max-w-6xl mx-auto flex flex-col lg:flex-row items-center lg:justify-between">
+    <div class="mx-auto flex w-full max-w-6xl flex-col items-center lg:flex-row lg:justify-between">
         <div class="w-full max-w-100">
             <img src="{{asset('img/logo.svg')}}" alt="CashTrackr Logo" class="w-full block">
         </div>
-        <nav class="flex flex-col lg:flex-row items-center gap-4">
+        <nav class="flex w-full flex-col items-center gap-3 lg:w-auto lg:flex-row lg:gap-4">
             @auth
-                <p>Bienvenido: {{auth()->user()->name}}</p>
+                <p class="text-center">Bienvenido, {{auth()->user()->name}}</p>
+                <x-dropdown-menu />
 
             @else
                 @if(Route::has('login'))
