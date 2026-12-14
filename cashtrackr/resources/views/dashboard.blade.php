@@ -12,7 +12,7 @@
             <p class="mt-2 max-w-2xl text-base text-slate-500 sm:text-lg">Administra tus presupuestos en esta sección</p>
         </div>
         <div class="w-full sm:w-auto">
-            <a href=""
+            <a href="{{route('budgets.create')}}"
                class="block w-full rounded-lg bg-amber-500 px-5 py-3 text-center text-base font-bold text-slate-950 shadow-sm transition hover:-translate-y-0.5 hover:bg-amber-400 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 sm:w-auto">Nuevo presupuesto</a>
         </div>
     </div>
