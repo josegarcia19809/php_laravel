@@ -1,4 +1,4 @@
-Cashtrackr Laravel: Dashboard de Administración - Primeros Pasos
+Cashtrackr Laravel: Presupuestos en CashTrackr - Primeros Pasos
 
 
  php artisan serve
