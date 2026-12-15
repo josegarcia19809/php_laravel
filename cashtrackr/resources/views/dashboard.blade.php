@@ -24,8 +24,9 @@
 
 @section('dashboard-contents')
     @if(count($budgets)>0)
-        <div class="mt-8 flow-root ">
-            <div class="overflow-x-auto ring-1 ring-gray-300 rounded-lg">
+        <div class="mx-auto mt-8 w-full max-w-6xl px-4 pb-10 sm:px-6 lg:px-8">
+            <div class="flow-root">
+            <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm">
                 <div class="inline-block min-w-full align-middle">
                     <table class="relative min-w-full">
                         <thead>
@@ -39,7 +40,7 @@
                             </th>
                         </tr>
                         </thead>
-                        <tbody class="divide-y divide-gray-300 ">
+                        <tbody class="divide-y divide-slate-200">
                         @foreach($budgets as $budget)
                             <tr class="flex items-center justify-between">
                                 <td class="pt-10 pb-5 px-10 relative">
@@ -49,12 +50,12 @@
                                         {{$budget->isGeneral() ? 'General' : 'Proyecto'}}
                                     </p>
                                     <a
-                                        class="text-2xl font-bold text-gray-500 block"
+                                        class="block break-words text-xl font-bold text-slate-800 sm:text-2xl"
                                         href=""
                                     >{{$budget->name}}</a>
-                                    <p class="text-lg text-gray-500">${{$budget->amount}}</p>
+                                    <p class="mt-1 text-base font-medium text-slate-500 sm:text-lg">${{$budget->amount}}</p>
                                 </td>
-                                <td class="py-6 px-10 flex justify-end gap-3">
+                                <td class="flex justify-end gap-3 px-4 py-6 sm:px-6">
                                     <x-budget-dropdown
                                         :budget="$budget"
                                     />
@@ -71,6 +72,7 @@
                         </tbody>
                     </table>
                 </div>
+            </div>
             </div>
         </div>
     @else
