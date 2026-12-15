@@ -25,7 +25,7 @@
         <nav class="flex w-full flex-col items-center gap-3 lg:w-auto lg:flex-row lg:gap-4">
             @auth
                 <p class="text-center">Bienvenido, {{auth()->user()->name}}</p>
-                <x-dropdown-menu />
+                <x-dropdown-menu/>
 
             @else
                 @if(Route::has('login'))
@@ -47,6 +47,13 @@
         </nav>
     </div>
 </header>
+
+@if(session('success'))
+    <div>
+        <x-alert :message="session('success')"/>
+    </div>
+@endif
+
 @yield('contents')
 
 </body>

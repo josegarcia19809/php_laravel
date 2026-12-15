@@ -25,10 +25,6 @@
             Si no lo ves en unos minutos, revisa tu carpeta de correo no deseado.
         </p>
 
-        @if(session('success'))
-            <x-alert type="success" :message="session('success')"/>
-        @endif
-
         <form method="post" action="{{route('verification.send')}}">
             <input type="submit"
                    value="Reenviar correo de verificación"
