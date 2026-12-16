@@ -1,4 +1,4 @@
-Cashtrackr Laravel: Mostrar Presupuestos con Inertia, React y TypeScript
+Cashtrackr Laravel: Gastos en CashTrackr - Primeros Pasos
 
 
  php artisan serve

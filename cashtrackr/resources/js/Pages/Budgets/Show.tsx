@@ -2,19 +2,26 @@ import React from 'react';
 import {Head} from "@inertiajs/react";
 import {Budget} from "@/types/budget";
 import AmountDisplay from "@/Components/AmountDisplay";
+import ExpenseModal from "@/Components/ExpenseModal";
+import {useExpenseModalStore} from "@/stores/expense-modal-store";
 
 type ShowProps = {
     budget: Budget;
 }
 
 const Show = ({budget}: ShowProps) => {
+
+    const openCreateModal = useExpenseModalStore((state) => state.openCreateModal)
+
     return (
         <>
             <Head title={`Presupuesto: ${budget.name}`}></Head>
-            <section className="mt-8 flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <section
+                className="mt-8 flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
                 <div className="sm:flex-auto">
                     <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Presupuesto: {budget.name}</h1>
-                    <p className="mt-2 max-w-2xl text-base leading-7 text-slate-500 sm:text-lg">Maneja tu Presupuesto, añade, quita o edita tus gastos
+                    <p className="mt-2 max-w-2xl text-base leading-7 text-slate-500 sm:text-lg">Maneja tu Presupuesto,
+                        añade, quita o edita tus gastos
                         aquí.</p>
                 </div>
                 <div className="w-full sm:w-auto">
@@ -34,6 +41,18 @@ const Show = ({budget}: ShowProps) => {
 
                 </div>
             </main>
+
+            <section className="p-10 lg:px-5 shadow-lg mt-10">
+                <div className="flex justify-between items-center">
+                    <h2 className="text-3xl font-black">Gastos</h2>
+                    <button
+                        className="bg-purple-950 hover:bg-purple-800 px-5 py-2 my-5 rounded-lg text-white font-bold text-xl cursor-pointer"
+                        onClick={openCreateModal}
+                    >Nuevo Gasto
+                    </button>
+                </div>
+            </section>
+            <ExpenseModal/>
         </>
     );
 };
