@@ -13,7 +13,7 @@
     <el-menu anchor="bottom end" popover
              class="w-56 origin-top-right rounded-xl border border-slate-200 bg-white p-1 shadow-xl outline-none transition transition-discrete [--anchor-gap:--spacing(2)] data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in">
         <div class="space-y-0.5">
-            <a href=""
+            <a href="{{route('budgets.show', $budget)}}"
                class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:bg-slate-100 focus:text-slate-900 focus:outline-hidden">Ver
                 Presupuesto</a>
 

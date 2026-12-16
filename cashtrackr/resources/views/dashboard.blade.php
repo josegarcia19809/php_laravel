@@ -50,8 +50,8 @@
                                         {{$budget->isGeneral() ? 'General' : 'Proyecto'}}
                                     </p>
                                     <a
-                                        class="block break-words text-xl font-bold text-slate-800 sm:text-2xl"
-                                        href=""
+                                        class="block wrap-break-word text-xl font-bold text-slate-800 sm:text-2xl"
+                                        href="{{route('budgets.show', $budget)}}"
                                     >{{$budget->name}}</a>
                                     <p class="mt-1 text-base font-medium text-slate-500 sm:text-lg">${{$budget->amount}}</p>
                                 </td>

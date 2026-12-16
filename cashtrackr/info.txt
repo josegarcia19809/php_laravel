@@ -1,4 +1,4 @@
-Cashtrackr Laravel: Cambios en la interfaz
+Cashtrackr Laravel: Mostrar Presupuestos con Inertia, React y TypeScript
 
 
  php artisan serve
