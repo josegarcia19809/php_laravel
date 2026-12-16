@@ -1,10 +1,40 @@
 import React from 'react';
+import {Head} from "@inertiajs/react";
+import {Budget} from "@/types/budget";
+import AmountDisplay from "@/Components/AmountDisplay";
 
-const Show = () => {
+type ShowProps = {
+    budget: Budget;
+}
+
+const Show = ({budget}: ShowProps) => {
     return (
-        <div>
-            Hola a React
-        </div>
+        <>
+            <Head title={`Presupuesto: ${budget.name}`}></Head>
+            <section className="mt-8 flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
+                <div className="sm:flex-auto">
+                    <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Presupuesto: {budget.name}</h1>
+                    <p className="mt-2 max-w-2xl text-base leading-7 text-slate-500 sm:text-lg">Maneja tu Presupuesto, añade, quita o edita tus gastos
+                        aquí.</p>
+                </div>
+                <div className="w-full sm:w-auto">
+                    <a
+                        href={'/dashboard'}
+                        className="block w-full cursor-pointer rounded-xl bg-amber-500 px-5 py-3 text-center text-base font-semibold text-white shadow-sm transition hover:bg-amber-600 focus:outline-none focus:ring-4 focus:ring-amber-200 sm:w-auto">Volver
+                        a Presupuestos</a>
+                </div>
+            </section>
+
+            <main className='mt-6 grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:gap-6'>
+
+                <div className='space-y-5'>
+                    <AmountDisplay label="Presupuesto" amount={+budget.amount}/>
+                    <AmountDisplay label="Gastado" amount={0}/>
+                    <AmountDisplay label="Restante" amount={0}/>
+
+                </div>
+            </main>
+        </>
     );
 };
 
