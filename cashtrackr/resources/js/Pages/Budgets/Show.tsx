@@ -1,17 +1,32 @@
-import React from 'react';
-import {Head} from "@inertiajs/react";
+import React, {useEffect} from 'react';
+import {Head, usePage} from "@inertiajs/react";
 import {Budget} from "@/types/budget";
 import AmountDisplay from "@/Components/AmountDisplay";
 import ExpenseModal from "@/Components/ExpenseModal";
 import {useExpenseModalStore} from "@/stores/expense-modal-store";
+import {Category} from "@/types/category";
+import {ToastContainer, toast} from 'react-toastify'
 
 type ShowProps = {
     budget: Budget;
+    categories: Category[];
 }
 
-const Show = ({budget}: ShowProps) => {
+const Show = ({budget, categories}: ShowProps) => {
+
+    const {flash} = usePage().props;
 
     const openCreateModal = useExpenseModalStore((state) => state.openCreateModal)
+
+
+    useExpenseModalStore.getState().setBudget(budget);
+    useExpenseModalStore.getState().setCategories(categories);
+
+    useEffect(() => {
+        if (flash.success) {
+            toast.success(flash.success)
+        }
+    })
 
     return (
         <>
@@ -53,6 +68,7 @@ const Show = ({budget}: ShowProps) => {
                 </div>
             </section>
             <ExpenseModal/>
+            <ToastContainer/>
         </>
     );
 };
