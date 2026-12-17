@@ -9,6 +9,7 @@ import {ToastContainer, toast} from 'react-toastify'
 import {Expense} from "@/types/expense";
 import {formatDate} from "@/utils";
 import ProgressBar from "@/Components/ProgressBar";
+import ExpenseDropdown from "@/Components/ExpenseDropdown";
 
 type ShowProps = {
     budget: Budget;
@@ -119,7 +120,7 @@ const Show = ({budget, categories, spent}: ShowProps) => {
                                                 </p>
                                             </td>
                                             <td className="flex justify-end gap-2 px-4 py-3 sm:px-5">
-
+                                                <ExpenseDropdown expense={expense}/>
                                             </td>
                                         </tr>
                                     ))}

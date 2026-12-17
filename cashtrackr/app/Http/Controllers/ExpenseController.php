@@ -19,16 +19,19 @@ class ExpenseController extends Controller
         $budget->expenses()->create($request->validated());
 
         return redirect()
-            ->route('budgets.show', $budget->id)
+            ->route('budgets.show', $budget)
             ->with('success', 'El gasto se ha registrado exitosamente');
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Expense $expense)
+    public function update(ExpenseRequest $request, Budget $budget,Expense $expense)
     {
-        //
+        $expense->update($request->validated());
+        return redirect()
+            ->route('budgets.show', $budget)
+            ->with('success', 'El gasto se ha actualizado exitosamente');
     }
 
     /**

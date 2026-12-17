@@ -9,7 +9,7 @@ type ExpenseModalStore = {
     expense: Expense | null;
     categories: Category[];
     openCreateModal: () => void;
-    //editModal: (expense: Expense) => void;
+    openEditModal: (expense: Expense) => void;
     closeModal: () => void;
     setBudget: (budget: Budget) => void;
     setCategories: (categories: Category[]) => void;
@@ -27,13 +27,13 @@ export const useExpenseModalStore = create<ExpenseModalStore>((set) => ({
         });
     },
 
-    // editModal: (expense) => {
-    //     set({
-    //         open: true,
-    //         expense
-    //     });
-    // },
-    //
+    openEditModal: (expense) => {
+        set({
+            open: true,
+            expense
+        });
+    },
+
     closeModal: () => {
         set({
             open: false,
