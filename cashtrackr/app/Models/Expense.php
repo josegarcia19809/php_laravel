@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\ExpenseCategory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -11,6 +12,22 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Expense extends Model
 {
     use SoftDeletes;
+
+    protected $casts = [
+        'category' => ExpenseCategory::class
+    ];
+    protected $appends = ['category_label', 'category_color'];
+
+    public function getCategoryLabelAttribute()
+    {
+        // return ExpenseCategory::from($this->category)->label();
+        return $this->category->label();
+    }
+
+    public function getCategoryColorAttribute()
+    {
+        return $this->category->color();
+    }
 
     public function budget(): BelongsTo
     {

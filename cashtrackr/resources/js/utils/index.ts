@@ -1,6 +1,6 @@
 export function formatDate(date: string | null) {
     if (!date) return; //lo hago nullable al final
-    return new Intl.DateTimeFormat("es-CO", {
+    return new Intl.DateTimeFormat("es-MX", {
         day: "numeric",
         month: "long",
         year: "numeric",

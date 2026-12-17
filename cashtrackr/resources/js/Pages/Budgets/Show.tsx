@@ -6,6 +6,8 @@ import ExpenseModal from "@/Components/ExpenseModal";
 import {useExpenseModalStore} from "@/stores/expense-modal-store";
 import {Category} from "@/types/category";
 import {ToastContainer, toast} from 'react-toastify'
+import {Expense} from "@/types/expense";
+import {formatDate} from "@/utils";
 
 type ShowProps = {
     budget: Budget;
@@ -32,40 +34,93 @@ const Show = ({budget, categories}: ShowProps) => {
         <>
             <Head title={`Presupuesto: ${budget.name}`}></Head>
             <section
-                className="mt-8 flex flex-col gap-5 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-8">
+                className="mt-5 flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
                 <div className="sm:flex-auto">
-                    <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Presupuesto: {budget.name}</h1>
-                    <p className="mt-2 max-w-2xl text-base leading-7 text-slate-500 sm:text-lg">Maneja tu Presupuesto,
+                    <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Presupuesto: {budget.name}</h1>
+                    <p className="mt-1 max-w-2xl text-sm leading-6 text-slate-500 sm:text-base">Maneja tu Presupuesto,
                         añade, quita o edita tus gastos
                         aquí.</p>
                 </div>
                 <div className="w-full sm:w-auto">
                     <a
                         href={'/dashboard'}
-                        className="block w-full cursor-pointer rounded-xl bg-amber-500 px-5 py-3 text-center text-base font-semibold text-white shadow-sm transition hover:bg-amber-600 focus:outline-none focus:ring-4 focus:ring-amber-200 sm:w-auto">Volver
+                        className="block w-full cursor-pointer rounded-lg bg-amber-500 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-sm transition hover:bg-amber-600 focus:outline-none focus:ring-4 focus:ring-amber-200 sm:w-auto">Volver
                         a Presupuestos</a>
                 </div>
             </section>
 
-            <main className='mt-6 grid grid-cols-1 items-start gap-5 sm:grid-cols-2 lg:gap-6'>
-
-                <div className='space-y-5'>
-                    <AmountDisplay label="Presupuesto" amount={+budget.amount}/>
-                    <AmountDisplay label="Gastado" amount={0}/>
-                    <AmountDisplay label="Restante" amount={0}/>
-
-                </div>
+            <main className='mt-4 grid grid-cols-4 items-start gap-3 sm:grid-cols-3'>
+                <AmountDisplay label="Presupuesto" amount={+budget.amount}/>
+                <AmountDisplay label="Gastado" amount={0}/>
+                <AmountDisplay label="Restante" amount={0}/>
             </main>
 
-            <section className="p-10 lg:px-5 shadow-lg mt-10">
+            <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
                 <div className="flex justify-between items-center">
-                    <h2 className="text-3xl font-black">Gastos</h2>
+                    <h2 className="text-2xl font-bold tracking-tight text-slate-900">Gastos</h2>
                     <button
-                        className="bg-purple-950 hover:bg-purple-800 px-5 py-2 my-5 rounded-lg text-white font-bold text-xl cursor-pointer"
+                        className="my-2 rounded-lg bg-purple-950 px-4 py-2 text-sm font-semibold text-white cursor-pointer hover:bg-purple-800 sm:text-base"
                         onClick={openCreateModal}
                     >Nuevo Gasto
                     </button>
                 </div>
+
+                {budget.expenses.length ? (
+                    <div className="mt-4 flow-root">
+                        <div className="overflow-x-auto rounded-lg ring-1 ring-gray-300">
+                            <div className="inline-block min-w-full align-middle">
+                                <table className="relative min-w-full">
+                                    <thead>
+                                    <tr>
+                                        <th scope="col">
+                                            <span className="sr-only">Gastos</span>
+                                        </th>
+                                        <th scope="col">
+                                            <span className="sr-only">Acciones</span>
+                                        </th>
+                                    </tr>
+                                    </thead>
+                                    <tbody className="divide-y divide-gray-300 ">
+                                    {budget.expenses.map((expense: Expense) => (
+                                        <tr key={expense.id} className='flex justify-between items-center '>
+                                            <td className={`${budget.type === 'general' ? 'pt-8' : 'pt-3'} relative px-4 pb-3 sm:px-5`}>
+                                                {budget.type === 'general' && (
+                                                <p className={`absolute top-0 left-0 inline-block w-36 rounded-br-xl px-2.5 py-1
+                                                text-xs font-medium ${expense.category_color}`}>
+                                                        {expense.category_label}
+                                                    </p>
+                                                )}
+
+                                                <p className="text-base font-semibold text-gray-700">
+                                                    {expense.name}
+                                                </p>
+                                                <p className="text-sm font-medium text-gray-600">
+                                                    {expense.amount}
+                                                </p>
+                                                <p className='text-sm text-gray-400'>
+                                                    Agregado el {formatDate(expense.created_at)}
+                                                </p>
+                                            </td>
+                                            <td className="flex justify-end gap-2 px-4 py-3 sm:px-5">
+
+                                            </td>
+                                        </tr>
+                                    ))}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                ) : (
+                    <p className="mt-6 text-center text-base text-slate-600">No Hay Gastos.
+                        <button
+                            type='button'
+                            onClick={openCreateModal}
+                            className="text-amber-500"
+                        >Comienza creando uno</button>
+                    </p>
+                )}
+
             </section>
             <ExpenseModal/>
             <ToastContainer/>

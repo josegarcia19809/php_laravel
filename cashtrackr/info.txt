@@ -1,4 +1,4 @@
-Cashtrackr Laravel: Crear Gastos en los Presupuestos
+Cashtrackr Laravel: Mostrar los Gastos del Presupuesto
 
 
  php artisan serve

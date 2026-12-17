@@ -49,6 +49,9 @@ class BudgetController extends Controller
     #[Authorize('view', 'budget')]
     public function show(Budget $budget)
     {
+        $budget->load([
+            'expenses' => fn($query) => $query->latest()
+        ]);
 
         return Inertia::render('Budgets/Show', [
             'budget' => $budget,
