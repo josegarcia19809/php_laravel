@@ -1,4 +1,4 @@
-Cashtrackr Laravel: Actualizar Gastos del Presupuesto
+Cashtrackr Laravel: Eliminar Gasto del Presupuesto
 
 
  php artisan serve

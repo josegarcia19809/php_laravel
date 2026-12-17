@@ -1,6 +1,8 @@
 import {Menu, MenuButton, MenuItem, MenuItems} from '@headlessui/react'
 import {Expense} from "@/types/expense";
+import {useDeleteExpenseStore} from '@/stores/expense-delete-store'
 import {useExpenseModalStore} from "@/stores/expense-modal-store";
+
 
 type ExpenseDropdownProps = {
     expense: Expense
@@ -9,6 +11,7 @@ type ExpenseDropdownProps = {
 export default function ExpenseDropdown({expense}: ExpenseDropdownProps) {
 
     const openEditModal = useExpenseModalStore(state => state.openEditModal);
+    const openDeleteModal = useDeleteExpenseStore(state => state.openModal);
 
     return (
         <Menu as="div" className="relative inline-block ">
@@ -34,8 +37,7 @@ export default function ExpenseDropdown({expense}: ExpenseDropdownProps) {
 
                     <MenuItem>
                         <button
-                            onClick={() => {
-                            }}
+                            onClick={() => openDeleteModal(expense)}
                             className="group w-full flex items-center px-4 py-2 text-sm text-gray-700 data-focus:bg-gray-100 data-focus:text-gray-900 data-focus:outline-hidden dark:text-gray-300 dark:data-focus:bg-white/5 dark:data-focus:text-white"
                         >
 

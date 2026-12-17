@@ -26,7 +26,7 @@ class ExpenseController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(ExpenseRequest $request, Budget $budget,Expense $expense)
+    public function update(ExpenseRequest $request, Budget $budget, Expense $expense)
     {
         $expense->update($request->validated());
         return redirect()
@@ -37,8 +37,11 @@ class ExpenseController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Expense $expense)
+    public function destroy(Budget $budget, Expense $expense)
     {
-        //
+        $expense->delete();
+        return redirect()
+            ->route('budgets.show', $budget)
+            ->with('success', 'El gasto se ha eliminado exitosamente');
     }
 }

@@ -10,6 +10,7 @@ import {Expense} from "@/types/expense";
 import {formatDate} from "@/utils";
 import ProgressBar from "@/Components/ProgressBar";
 import ExpenseDropdown from "@/Components/ExpenseDropdown";
+import DeleteExpenseModal from "@/Components/DeleteExpenseModal";
 
 type ShowProps = {
     budget: Budget;
@@ -141,6 +142,7 @@ const Show = ({budget, categories, spent}: ShowProps) => {
 
             </section>
             <ExpenseModal/>
+            <DeleteExpenseModal/>
             <ToastContainer/>
         </>
     );

@@ -47,5 +47,6 @@ Route::prefix('dashboard')->group(function () {
 
     Route::post('/budgets/{budget}/expenses', [ExpenseController::class, 'store'])->name('expense.store');
     Route::put('/budgets/{budget}/expenses/{expense}', [ExpenseController::class, 'update'])->name('expense.update');
+    Route::delete('/budgets/{budget}/expenses/{expense}', [ExpenseController::class, 'destroy'])->name('expenses.destroy');
 });
 
