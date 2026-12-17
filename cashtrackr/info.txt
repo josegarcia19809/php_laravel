@@ -1,4 +1,4 @@
-Cashtrackr Laravel: Mostrar los Gastos del Presupuesto
+Cashtrackr Laravel: Gráfica de progreso de gastos
 
 
  php artisan serve

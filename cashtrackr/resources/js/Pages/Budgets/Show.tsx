@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {Head, usePage} from "@inertiajs/react";
 import {Budget} from "@/types/budget";
 import AmountDisplay from "@/Components/AmountDisplay";
@@ -8,27 +8,41 @@ import {Category} from "@/types/category";
 import {ToastContainer, toast} from 'react-toastify'
 import {Expense} from "@/types/expense";
 import {formatDate} from "@/utils";
+import ProgressBar from "@/Components/ProgressBar";
 
 type ShowProps = {
     budget: Budget;
     categories: Category[];
+    spent: string
 }
 
-const Show = ({budget, categories}: ShowProps) => {
+const Show = ({budget, categories, spent}: ShowProps) => {
 
     const {flash} = usePage().props;
-
-    const openCreateModal = useExpenseModalStore((state) => state.openCreateModal)
-
-
-    useExpenseModalStore.getState().setBudget(budget);
-    useExpenseModalStore.getState().setCategories(categories);
-
     useEffect(() => {
         if (flash.success) {
             toast.success(flash.success)
         }
-    })
+    }, [flash]);
+
+
+    const openCreateModal = useExpenseModalStore((state) => state.openCreateModal)
+    useExpenseModalStore.getState().setBudget(budget);
+    useExpenseModalStore.getState().setCategories(categories);
+
+    const percentageUsed = +((+spent / +budget.amount) * 100).toFixed(2);
+
+    const [progress, setProgress] = useState(0);
+
+    useEffect(() => {
+        const timeout = setTimeout(() => {
+            setProgress(percentageUsed);
+        }, 150);
+
+        return () => clearTimeout(timeout);
+    }, [percentageUsed]);
+
+    const remaining = +budget.amount - +spent;
 
     return (
         <>
@@ -49,11 +63,14 @@ const Show = ({budget, categories}: ShowProps) => {
                 </div>
             </section>
 
-            <main className='mt-4 grid grid-cols-4 items-start gap-3 sm:grid-cols-3'>
-                <AmountDisplay label="Presupuesto" amount={+budget.amount}/>
-                <AmountDisplay label="Gastado" amount={0}/>
-                <AmountDisplay label="Restante" amount={0}/>
-            </main>
+            <div className="mt-4 w-full overflow-x-auto">
+                <main className='grid min-w-4xl w-full grid-cols-4 items-center gap-4'>
+                    <ProgressBar percentageUsed={progress}/>
+                    <AmountDisplay label="Presupuesto" amount={+budget.amount}/>
+                    <AmountDisplay label="Gastado" amount={+spent}/>
+                    <AmountDisplay label="Restante" amount={remaining}/>
+                </main>
+            </div>
 
             <section className="mt-6 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
                 <div className="flex justify-between items-center">
@@ -85,7 +102,7 @@ const Show = ({budget, categories}: ShowProps) => {
                                         <tr key={expense.id} className='flex justify-between items-center '>
                                             <td className={`${budget.type === 'general' ? 'pt-8' : 'pt-3'} relative px-4 pb-3 sm:px-5`}>
                                                 {budget.type === 'general' && (
-                                                <p className={`absolute top-0 left-0 inline-block w-36 rounded-br-xl px-2.5 py-1
+                                                    <p className={`absolute top-0 left-0 inline-block w-36 rounded-br-xl px-2.5 py-1
                                                 text-xs font-medium ${expense.category_color}`}>
                                                         {expense.category_label}
                                                     </p>
