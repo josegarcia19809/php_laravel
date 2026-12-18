@@ -39,7 +39,7 @@ class BudgetController extends Controller
     public function store(BudgetRequest $request)
     {
         $budget = Auth::user()->budgets()->create($request->validated());
-        return redirect()->route('dashboard')
+        return redirect()->route('budgets.show', $budget)
             ->with('success', 'Presupuesto creado correctamente');
     }
 
@@ -81,7 +81,7 @@ class BudgetController extends Controller
     public function update(BudgetRequest $request, Budget $budget)
     {
         $budget->update($request->validated());
-        return redirect()->route('dashboard')
+        return redirect()->route('budgets.show', $budget)
             ->with('success', 'Presupuesto actualizado correctamente');
     }
 

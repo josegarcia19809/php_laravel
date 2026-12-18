@@ -1,4 +1,4 @@
-Cashtrackr Laravel: Eliminar Gasto del Presupuesto
+Cashtrackr Laravel: Seguridad a los Gastos: Agregando Policies
 
 
  php artisan serve

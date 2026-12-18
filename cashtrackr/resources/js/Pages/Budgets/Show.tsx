@@ -29,11 +29,8 @@ const Show = ({budget, categories, spent}: ShowProps) => {
 
 
     const openCreateModal = useExpenseModalStore((state) => state.openCreateModal)
-    useExpenseModalStore.getState().setBudget(budget);
-    useExpenseModalStore.getState().setCategories(categories);
 
     const percentageUsed = +((+spent / +budget.amount) * 100).toFixed(2);
-
     const [progress, setProgress] = useState(0);
 
     useEffect(() => {
@@ -45,6 +42,11 @@ const Show = ({budget, categories, spent}: ShowProps) => {
     }, [percentageUsed]);
 
     const remaining = +budget.amount - +spent;
+
+    useEffect(() => {
+        useExpenseModalStore.getState().setBudget(budget);
+        useExpenseModalStore.getState().setCategories(categories);
+    }, [budget, categories]);
 
     return (
         <>

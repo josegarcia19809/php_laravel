@@ -86,7 +86,7 @@ it('creates a budget and redirects with success message', function () {
     $budget = Budget::first();
 
 
-    $response->assertRedirect(route('dashboard'));
+    $response->assertRedirect(route('budgets.show', $budget));
     $response->assertSessionHas('success', 'Presupuesto creado correctamente');
 
 
