@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import React, {useRef, useState} from 'react';
 import {useChat} from '@ai-sdk/react';
 import {DefaultChatTransport} from "ai";
 import {toast} from "react-toastify";
@@ -23,7 +23,8 @@ function renderInlineMarkdown(text: string): ReactNode[] {
         }
 
         if (token.startsWith('`') && token.endsWith('`')) {
-            return <code key={index} className="rounded bg-slate-200/70 px-1 py-0.5 font-mono text-[0.9em]">{token.slice(1, -1)}</code>;
+            return <code key={index}
+                         className="rounded bg-slate-200/70 px-1 py-0.5 font-mono text-[0.9em]">{token.slice(1, -1)}</code>;
         }
 
         if ((token.startsWith('*') && token.endsWith('*')) || (token.startsWith('_') && token.endsWith('_'))) {
@@ -36,7 +37,9 @@ function renderInlineMarkdown(text: string): ReactNode[] {
             const safeHref = /^(https?:\/\/|mailto:|\/|#)/i.test(href) ? href : undefined;
 
             return safeHref
-                ? <a key={index} href={safeHref} target={safeHref.startsWith('http') ? '_blank' : undefined} rel="noreferrer" className="font-medium text-blue-700 underline decoration-blue-300 underline-offset-2">{label}</a>
+                ? <a key={index} href={safeHref} target={safeHref.startsWith('http') ? '_blank' : undefined}
+                     rel="noreferrer"
+                     className="font-medium text-blue-700 underline decoration-blue-300 underline-offset-2">{label}</a>
                 : <span key={index}>{label}</span>;
         }
 
@@ -44,7 +47,7 @@ function renderInlineMarkdown(text: string): ReactNode[] {
     });
 }
 
-function MarkdownResponse({content}: {content: string}) {
+function MarkdownResponse({content}: { content: string }) {
     const lines = content.replace(/\r\n?/g, '\n').split('\n');
     const blocks: ReactNode[] = [];
     let index = 0;
@@ -62,7 +65,8 @@ function MarkdownResponse({content}: {content: string}) {
             index++;
             while (index < lines.length && !lines[index].trim().startsWith(fence)) code.push(lines[index++]);
             if (index < lines.length) index++;
-            blocks.push(<pre key={`code-${index}`} className="my-2 overflow-x-auto rounded-lg bg-slate-900 px-3 py-2 text-xs leading-5 text-slate-100"><code>{code.join('\n')}</code></pre>);
+            blocks.push(<pre key={`code-${index}`}
+                             className="my-2 overflow-x-auto rounded-lg bg-slate-900 px-3 py-2 text-xs leading-5 text-slate-100"><code>{code.join('\n')}</code></pre>);
             continue;
         }
 
@@ -76,7 +80,7 @@ function MarkdownResponse({content}: {content: string}) {
         }
 
         if (/^([-*_])\1\1+$/.test(line.replace(/\s/g, ''))) {
-            blocks.push(<hr key={`rule-${index}`} className="my-2 border-slate-300" />);
+            blocks.push(<hr key={`rule-${index}`} className="my-2 border-slate-300"/>);
             index++;
             continue;
         }
@@ -84,7 +88,9 @@ function MarkdownResponse({content}: {content: string}) {
         if (/^>\s?/.test(line)) {
             const quote: string[] = [];
             while (index < lines.length && /^>\s?/.test(lines[index].trim())) quote.push(lines[index++].trim().replace(/^>\s?/, ''));
-            blocks.push(<blockquote key={`quote-${index}`} className="my-2 border-l-2 border-amber-400 pl-3 text-slate-600">{quote.map((entry, i) => <p key={i}>{renderInlineMarkdown(entry)}</p>)}</blockquote>);
+            blocks.push(<blockquote key={`quote-${index}`}
+                                    className="my-2 border-l-2 border-amber-400 pl-3 text-slate-600">{quote.map((entry, i) =>
+                <p key={i}>{renderInlineMarkdown(entry)}</p>)}</blockquote>);
             continue;
         }
 
@@ -99,14 +105,17 @@ function MarkdownResponse({content}: {content: string}) {
                 index++;
             }
             const ListTag = ordered ? 'ol' : 'ul';
-            blocks.push(<ListTag key={`list-${index}`} className={`my-1 space-y-1 pl-5 ${ordered ? 'list-decimal' : 'list-disc'}`}>{items.map((item, i) => <li key={i} className="pl-0.5">{renderInlineMarkdown(item)}</li>)}</ListTag>);
+            blocks.push(<ListTag key={`list-${index}`}
+                                 className={`my-1 space-y-1 pl-5 ${ordered ? 'list-decimal' : 'list-disc'}`}>{items.map((item, i) =>
+                <li key={i} className="pl-0.5">{renderInlineMarkdown(item)}</li>)}</ListTag>);
             continue;
         }
 
         const paragraph: string[] = [line];
         index++;
         while (index < lines.length && lines[index].trim() && !/^(#{1,6})\s|^```|^~~~|^>\s?|^([-*+] |\d+\. )/.test(lines[index].trim())) paragraph.push(lines[index++].trim());
-        blocks.push(<p key={`paragraph-${index}`} className="my-1 whitespace-pre-wrap">{paragraph.map((entry, i) => <span key={i}>{i > 0 && <br />}{renderInlineMarkdown(entry)}</span>)}</p>);
+        blocks.push(<p key={`paragraph-${index}`} className="my-1 whitespace-pre-wrap">{paragraph.map((entry, i) =>
+            <span key={i}>{i > 0 && <br/>}{renderInlineMarkdown(entry)}</span>)}</p>);
     }
 
     return <div className="space-y-1">{blocks}</div>;
@@ -116,7 +125,10 @@ function MarkdownResponse({content}: {content: string}) {
 export default function CashTrackrAgent({budgetId, name}: Props) {
 
     const [input, setInput] = useState('');
-    const {sendMessage, messages} = useChat({
+    const [isScanning, setIsScanning] = useState(false);
+    const fileInputRef = useRef<HTMLInputElement>(null);
+
+    const {sendMessage, messages, setMessages, status} = useChat({
         transport: new DefaultChatTransport({
             api: `/dashboard/budgets/${budgetId}/chat`,
         }),
@@ -150,16 +162,97 @@ export default function CashTrackrAgent({budgetId, name}: Props) {
         sendMessage({text: question});
     };
 
+    const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+
+        setIsScanning(true);
+
+        setMessages(prev => [
+            ...prev,
+            {
+                id: crypto.randomUUID(),
+                role: 'user' as const,
+                content: 'Ticket de Compra subido',
+                parts: [
+                    {type: 'text' as const, text: 'Ticket de Compra subido'}
+                ]
+            }
+        ])
+
+        try {
+
+            const csrfToken = document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.getAttribute('content');
+            const formData = new FormData();
+            formData.append('image', file);
+            formData.append('message', `Analiza este ticket`);
+
+            const response = await fetch(`/dashboard/budgets/${budgetId}/scan-ticket`, {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken || '',
+                    'Accept': 'application/json'
+                },
+                credentials: 'same-origin',
+                body: formData
+            });
+
+
+            const data = await response.json();
+
+            setMessages(prev => [
+                ...prev,
+                {
+                    id: crypto.randomUUID(),
+                    role: 'assistant' as const,
+                    content: data.message,
+                    parts: [
+                        {type: 'text' as const, text: data.message}
+                    ]
+                }
+            ]);
+
+            if (data.success) {
+                toast.success(data.message);
+                router.reload();
+            }
+
+        } catch (error) {
+            console.log("Error al procesar el Ticket: ", error)
+
+            setMessages(prev => [
+                ...prev,
+                {
+                    id: crypto.randomUUID(),
+                    role: 'assistant' as const,
+                    content: 'Error al procesar el Ticket. Intenta de nuevo.',
+                    parts: [
+                        {type: 'text' as const, text: 'Error al procesar el Ticket. Intenta de nuevo.'}
+                    ]
+                }
+            ])
+        } finally {
+            setIsScanning(false);
+            if (fileInputRef.current) fileInputRef.current.value = '';
+        }
+
+    }
+
+    const isBusy = status === "streaming" || status === 'submitted' || isScanning;
+
     return (
         <section className="mt-8 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div className="border-b border-slate-100 bg-gradient-to-r from-slate-50 to-white px-4 py-5 sm:px-6">
+            <div className="border-b border-slate-100 bg-linear-to-r from-slate-50 to-white px-4 py-5 sm:px-6">
                 <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-950 text-sm font-bold text-white">
+                    <div
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-purple-950 text-sm font-bold text-white">
                         IA
                     </div>
                     <div className="min-w-0">
-                        <h2 className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">Tu asistente financiero</h2>
-                        <p className="mt-1 text-sm leading-5 text-slate-500">Consulta tus gastos, encuentra patrones o registra un gasto con un mensaje.</p>
+                        <h2 className="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">Tu asistente
+                            financiero</h2>
+                        <p className="mt-1 text-sm leading-5 text-slate-500">Consulta tus gastos, encuentra patrones o
+                            registra un gasto con un mensaje.</p>
                     </div>
                 </div>
             </div>
@@ -200,13 +293,22 @@ export default function CashTrackrAgent({budgetId, name}: Props) {
 
                             return (
                                 <div className="text-sm leading-6" key={i}>
-                                    <strong className="mb-1 block font-semibold">{m.role === 'user' ? name : 'CashTrackr IA'}</strong>
-                                    <MarkdownResponse content={text} />
+                                    <strong
+                                        className="mb-1 block font-semibold">{m.role === 'user' ? name : 'CashTrackr IA'}</strong>
+                                    <MarkdownResponse content={text}/>
                                 </div>
                             )
                         })}
                     </div>
                 ))}
+
+                {isScanning && (
+                    <div className="bg-gray-100 mr-auto max-w-[80%] lg:max-w-[60%] p-3 rounded-lg">
+                        <p className="text-xl">
+                            <strong>CashTrackr IA:</strong>Analizando ticket...
+                        </p>
+                    </div>
+                )}
             </div>
 
             <form
@@ -226,29 +328,33 @@ export default function CashTrackrAgent({budgetId, name}: Props) {
                     onChange={(e) => setInput(e.target.value)}
                     placeholder="Pregunta sobre tus gastos o escribe uno para registrarlo…"
                     rows={3}
+                    disabled={isBusy}
                     className="w-full resize-y rounded-xl border border-slate-200 bg-white p-3 text-sm leading-6 text-slate-800 shadow-sm placeholder:text-slate-400 focus:border-purple-400 focus:outline-none focus:ring-4 focus:ring-purple-100"
                 />
                 <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
                     <button
                         type="submit"
-                        disabled={!input.trim()}
+                        disabled={isBusy || !input.trim()}
                         className="inline-flex min-h-10 items-center justify-center rounded-lg bg-purple-950 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-purple-800 focus:outline-none focus:ring-4 focus:ring-purple-200 disabled:cursor-not-allowed disabled:opacity-50 sm:flex-1"
                     >
-                        Enviar consulta
+                        {status === 'streaming' ? 'Procesando...' : 'Consultar'}
                     </button>
                     <button
                         type="button"
                         onClick={() => {
+                            fileInputRef.current?.click();
                         }}
                         className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition hover:border-amber-300 hover:bg-amber-50 focus:outline-none focus:ring-4 focus:ring-amber-100 disabled:opacity-50"
                     >
-                        Subir Ticket
+                        {isScanning ? 'Escaneando...' : 'Subir Ticket'}
                     </button>
                 </div>
                 <input
                     type="file"
                     accept="image/*"
                     className="hidden"
+                    ref={fileInputRef}
+                    onChange={handleImageUpload}
                 />
             </form>
         </section>
