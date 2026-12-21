@@ -1,4 +1,4 @@
-Cashtrackr Laravel: Testing para la Creación, actualización y eliminación de Gastos
+Cashtrackr Laravel: Agregando Inteligencia Artificial a este Proyecto - Chatbot de Presupuestos
 
 
  php artisan serve

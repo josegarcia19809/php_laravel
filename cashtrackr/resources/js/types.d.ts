@@ -8,11 +8,13 @@ declare module '@inertiajs/core' {
                 success?: string | null;
                 error?: string | null;
             };
-            user: {
-                user: { id: number; name: string; email: string };
-                subscribed: boolean;
-                plan: string | null;
-            };
+
+            user: { id: number; name: string; email: string };
+            // user: {
+            //     user: { id: number; name: string; email: string };
+            //     subscribed: boolean;
+            //     plan: string | null;
+            // };
         };
     }
 }

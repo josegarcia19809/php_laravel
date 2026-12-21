@@ -11,6 +11,7 @@ import {formatDate} from "@/utils";
 import ProgressBar from "@/Components/ProgressBar";
 import ExpenseDropdown from "@/Components/ExpenseDropdown";
 import DeleteExpenseModal from "@/Components/DeleteExpenseModal";
+import CashTrackrAgent from "@/Components/CashTrackrAgent";
 
 type ShowProps = {
     budget: Budget;
@@ -20,7 +21,7 @@ type ShowProps = {
 
 const Show = ({budget, categories, spent}: ShowProps) => {
 
-    const {flash} = usePage().props;
+    const {flash, user} = usePage().props;
     useEffect(() => {
         if (flash.success) {
             toast.success(flash.success)
@@ -143,6 +144,7 @@ const Show = ({budget, categories, spent}: ShowProps) => {
                 )}
 
             </section>
+            <CashTrackrAgent budgetId={budget.id} name={user.name}/>
             <ExpenseModal/>
             <DeleteExpenseModal/>
             <ToastContainer/>
