@@ -1,4 +1,4 @@
-Cashtrackr Laravel: Añadir Suscripciones al SaaS con Cashier
+Cashtrackr Laravel: Administrar Suscripciones
 
 
  php artisan serve
