@@ -80,7 +80,14 @@ class SubscriptionController extends Controller
             ->with('success', '¡Bienvenido(a) al plan Anual! Disfruta de tu ahorro.');
     }
 
-    private function getNextBillingDate( Subscription $subscription): ?string
+    public function cancel(Request $request)
+    {
+        $request->user()->subscription('default')->cancel();
+
+        return back()->with('success', 'Tu suscripción ha sido cancelada, mantendras el acceso hasta el fin de tu periodo actual');
+    }
+
+    private function getNextBillingDate(Subscription $subscription): ?string
     {
         return cache()->remember(
             "stripe.next_billing.{$subscription->id}",

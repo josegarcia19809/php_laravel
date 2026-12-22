@@ -5,6 +5,7 @@ import SubscriptionUpgrade from "@/Components/subscriptions/SubscriptionUpgrade"
 import SubscriptionDowngrade from "@/Components/subscriptions/SubscriptionDowngrade";
 import {ToastContainer, toast} from "react-toastify";
 import {usePage} from "@inertiajs/react";
+import SubscriptionCancellation from "@/Components/subscriptions/SubscriptionCancellation";
 
 
 type Props = {
@@ -66,10 +67,10 @@ const Manage = ({subscription}: Props) => {
                         />
                     }
 
-                    {/*<SubscriptionCancellation*/}
-                    {/*    next_billing_date={subscription.next_billing_date}*/}
+                    <SubscriptionCancellation
+                        next_billing_date={subscription.next_billing_date}
 
-                    {/*/>*/}
+                    />
                 </>
             )}
 
