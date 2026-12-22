@@ -2,6 +2,13 @@
 declare module 'ziggy-js' {
   interface RouteList {
     "boost.browser-logs": [],
+    "cashier.payment": [
+        {
+            "name": "id",
+            "required": true
+        }
+    ],
+    "cashier.webhook": [],
     "register": [],
     "register.store": [],
     "login": [],
@@ -69,7 +76,7 @@ declare module 'ziggy-js' {
             "binding": "id"
         }
     ],
-    "expense.destroy": [
+    "expenses.destroy": [
         {
             "name": "budget",
             "required": true,
@@ -81,6 +88,38 @@ declare module 'ziggy-js' {
             "binding": "id"
         }
     ],
+    "budgets.chat": [
+        {
+            "name": "budget",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "budgets.scan-ticket": [
+        {
+            "name": "budget",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "subscription.checkout": [
+        {
+            "name": "plan",
+            "required": true
+        }
+    ],
+    "billing.success": [],
+    "billing.cancel": [],
+    "plans": [],
+    "subscription.manage": [],
+    "subscription.swap": [
+        {
+            "name": "plan",
+            "required": true
+        }
+    ],
+    "subscription.cancel": [],
+    "subscription.resume": [],
     "storage.local": [
         {
             "name": "path",

@@ -1,8 +1,11 @@
-import React from 'react';
+import React, {useEffect} from 'react';
 import {Subscription} from "@/types/subscription";
 import SubscriptionStatus from "@/Components/subscriptions/SubscriptionStatus";
 import SubscriptionUpgrade from "@/Components/subscriptions/SubscriptionUpgrade";
 import SubscriptionDowngrade from "@/Components/subscriptions/SubscriptionDowngrade";
+import {ToastContainer, toast} from "react-toastify";
+import {usePage} from "@inertiajs/react";
+
 
 type Props = {
     subscription: Subscription;
@@ -20,6 +23,17 @@ const Manage = ({subscription}: Props) => {
 
     const title = 'Administra tu suscripción';
     const isYearly = subscription.plan === 'yearly';
+
+    const {flash, user} = usePage().props;
+    useEffect(() => {
+        if (flash.success) {
+            toast.success(flash.success);
+        }
+
+        if (flash.error) {
+            toast.error(flash.error);
+        }
+    }, [flash]);
 
 
     return (
@@ -44,7 +58,7 @@ const Manage = ({subscription}: Props) => {
                 // <SubscriptionResume ends_at={subscription.ends_at} />
             ) : (
                 <>
-                    {!isYearly && <SubscriptionUpgrade />}
+                    {!isYearly && <SubscriptionUpgrade/>}
                     {isYearly &&
                         <SubscriptionDowngrade
                             next_billing_date={subscription.next_billing_date}
@@ -59,7 +73,7 @@ const Manage = ({subscription}: Props) => {
                 </>
             )}
 
-
+            <ToastContainer/>
         </>
     );
 };

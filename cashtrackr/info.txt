@@ -1,4 +1,4 @@
-Cashtrackr Laravel: Administrar Suscripciones
+Cashtrackr Laravel: Suscripciones - Permitirle al Usuario hacer Swap de Plan Mensual a Anual
 
 
  php artisan serve
