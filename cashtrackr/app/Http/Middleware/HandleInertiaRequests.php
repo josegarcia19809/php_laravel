@@ -37,16 +37,30 @@ class HandleInertiaRequests extends Middleware
     {
         $user = $request->user();
 
+        if (!$user) {
+            return [
+                ...parent::share($request),
+                'flash' => [
+                    'success' => fn() => $request->session()->get('success'),
+                    'error' => fn() => $request->session()->get('error'),
+                ],
+                'user' => null
+            ];
+        }
+
         $subscribed = $request->user()?->subscribed('default') ?? false;
 
         return [
             ...parent::share($request),
             'flash' => [
                 'success' => fn() => $request->session()->get('success'),
-                //'error' => fn() => $request->session()->get('error'),
+                'error' => fn() => $request->session()->get('error'),
             ],
             'user' => [
-                'user' => $user,
+                'user' => [
+                    'name' => $user->name,
+                    'email' => $user->email,
+                ],
                 'subscribed' => $subscribed,
                 'plan' => $subscribed
                     ? ($user->subscribedToPrice(config('services.stripe.price_ai_yearly'), 'default')

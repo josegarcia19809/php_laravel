@@ -54,11 +54,11 @@ Route::prefix('dashboard')->group(function () {
     Route::put('/budgets/{budget}/expenses/{expense}', [ExpenseController::class, 'update'])->name('expense.update');
     Route::delete('/budgets/{budget}/expenses/{expense}', [ExpenseController::class, 'destroy'])->name('expenses.destroy');
 
+});
 
-    Route::post('/budgets/{budget}/chat', [BudgetChatController::class, 'store'])
-        ->name('budgets.chat');
-    Route::post('/budgets/{budget}/scan-ticket', [TicketScanController::class, 'store'])
-        ->name('budgets.scan-ticket');
+Route::middleware(['auth', 'verified', 'subscribed'])->group(function () {
+    Route::post('budgets/{budget}/chat', [BudgetChatController::class, 'store'])->name("budgets.chat");
+    Route::post('budgets/{budget}/scan-ticket', [TicketScanController::class, 'store'])->name("budgets.scan-ticket");
 });
 
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -73,9 +73,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/plans', function () {
         return Inertia::render('Pro/Plans');
     })->name('plans');
-//
-//
-//
+
     Route::get('/subscription', [SubscriptionController::class, 'show'])
         ->name('subscription.manage');
 
@@ -88,9 +86,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::post('/subscription/resume', [SubscriptionController::class, 'resume'])
         ->name('subscription.resume');
-//
-//    Route::get('/billing', function (Request $request) {
-//        return $request->user()->redirectToBillingPortal(route('dashboard'));
-//    })->name('billing');
+
+    Route::get('/billing', function (Request $request) {
+        return $request->user()->redirectToBillingPortal(route('dashboard'));
+    })->name('billing');
 });
 

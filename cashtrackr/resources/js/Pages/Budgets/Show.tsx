@@ -1,11 +1,10 @@
 import React, {useEffect, useState} from 'react';
-import {Head, usePage} from "@inertiajs/react";
+import {usePage} from "@inertiajs/react";
 import {Budget} from "@/types/budget";
 import AmountDisplay from "@/Components/AmountDisplay";
 import ExpenseModal from "@/Components/ExpenseModal";
 import {useExpenseModalStore} from "@/stores/expense-modal-store";
 import {Category} from "@/types/category";
-import {ToastContainer, toast} from 'react-toastify'
 import {Expense} from "@/types/expense";
 import {formatDate} from "@/utils";
 import ProgressBar from "@/Components/ProgressBar";
@@ -13,6 +12,7 @@ import ExpenseDropdown from "@/Components/ExpenseDropdown";
 import DeleteExpenseModal from "@/Components/DeleteExpenseModal";
 import CashTrackrAgent from "@/Components/CashTrackrAgent";
 import PricingTable from "@/Components/PricingTable";
+import AppLayout from "@/Layouts/AppLayout";
 
 type ShowProps = {
     budget: Budget;
@@ -22,13 +22,7 @@ type ShowProps = {
 
 const Show = ({budget, categories, spent}: ShowProps) => {
 
-    const {flash, user} = usePage().props;
-    useEffect(() => {
-        if (flash.success) {
-            toast.success(flash.success)
-        }
-    }, [flash]);
-
+    const {user} = usePage().props;
 
     const openCreateModal = useExpenseModalStore((state) => state.openCreateModal)
 
@@ -50,11 +44,11 @@ const Show = ({budget, categories, spent}: ShowProps) => {
         useExpenseModalStore.getState().setCategories(categories);
     }, [budget, categories]);
 
-    //console.log(user)
+    const title = `Presupuesto: ${budget.name}`
 
     return (
-        <>
-            <Head title={`Presupuesto: ${budget.name}`}></Head>
+        <AppLayout title={title}>
+
             <section
                 className="mt-5 flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-5">
                 <div className="sm:flex-auto">
@@ -148,16 +142,16 @@ const Show = ({budget, categories, spent}: ShowProps) => {
 
             </section>
             {user.subscribed ? (
-                <CashTrackrAgent budgetId={budget.id} name={user.user.name} />
+                <CashTrackrAgent budgetId={budget.id} name={user.user.name}/>
             ) : (
                 <div className="mt-10">
-                    <PricingTable />
+                    <PricingTable/>
                 </div>
             )}
             <ExpenseModal/>
             <DeleteExpenseModal/>
-            <ToastContainer/>
-        </>
+
+        </AppLayout>
     );
 };
 

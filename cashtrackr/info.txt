@@ -1,4 +1,4 @@
-Cashtrackr Laravel: Suscripciones - Permitirle al Usuario Cancelar
+Cashtrackr Laravel: Suscripciones - Reanudar una suscripción cancelada
 
 
  php artisan serve

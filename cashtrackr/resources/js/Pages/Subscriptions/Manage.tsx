@@ -1,11 +1,11 @@
-import React, {useEffect} from 'react';
+import React from 'react';
 import {Subscription} from "@/types/subscription";
 import SubscriptionStatus from "@/Components/subscriptions/SubscriptionStatus";
 import SubscriptionUpgrade from "@/Components/subscriptions/SubscriptionUpgrade";
 import SubscriptionDowngrade from "@/Components/subscriptions/SubscriptionDowngrade";
-import {ToastContainer, toast} from "react-toastify";
-import {usePage} from "@inertiajs/react";
 import SubscriptionCancellation from "@/Components/subscriptions/SubscriptionCancellation";
+import SubscriptionResume from "@/Components/subscriptions/SubscriptionResume";
+import AppLayout from "@/Layouts/AppLayout";
 
 
 type Props = {
@@ -25,20 +25,8 @@ const Manage = ({subscription}: Props) => {
     const title = 'Administra tu suscripción';
     const isYearly = subscription.plan === 'yearly';
 
-    const {flash, user} = usePage().props;
-    useEffect(() => {
-        if (flash.success) {
-            toast.success(flash.success);
-        }
-
-        if (flash.error) {
-            toast.error(flash.error);
-        }
-    }, [flash]);
-
-
     return (
-        <>
+        <AppLayout title={title}>
             <h1 className="text-3xl font-black mb-2">
                 {title}
             </h1>
@@ -55,8 +43,7 @@ const Manage = ({subscription}: Props) => {
             />
 
             {subscription.on_grace_period ? (
-                <p>Suscripción cancelada</p>
-                // <SubscriptionResume ends_at={subscription.ends_at} />
+                <SubscriptionResume ends_at={subscription.ends_at}/>
             ) : (
                 <>
                     {!isYearly && <SubscriptionUpgrade/>}
@@ -73,9 +60,7 @@ const Manage = ({subscription}: Props) => {
                     />
                 </>
             )}
-
-            <ToastContainer/>
-        </>
+        </AppLayout>
     );
 };
 

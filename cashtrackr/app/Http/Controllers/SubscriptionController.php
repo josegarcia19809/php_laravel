@@ -87,6 +87,13 @@ class SubscriptionController extends Controller
         return back()->with('success', 'Tu suscripción ha sido cancelada, mantendras el acceso hasta el fin de tu periodo actual');
     }
 
+    public function resume(Request $request)
+    {
+        $request->user()->subscription('default')->resume();
+
+        return back()->with('success', 'Bienvenido(a) de vuelta, tu subscripción esta activa nuevamente.');
+    }
+
     private function getNextBillingDate(Subscription $subscription): ?string
     {
         return cache()->remember(
