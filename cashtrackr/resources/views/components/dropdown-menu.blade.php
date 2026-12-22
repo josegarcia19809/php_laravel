@@ -1,5 +1,6 @@
 <el-dropdown class="inline-block">
-    <button class="flex items-center rounded-full p-1 text-amber-400 transition hover:bg-white/10 hover:text-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2 focus:ring-offset-slate-900">
+    <button
+        class="flex items-center rounded-full p-1 text-amber-400 transition hover:bg-white/10 hover:text-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-2 focus:ring-offset-slate-900">
         <span class="sr-only">Open options</span>
         <svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true" class="size-8">
             <path
@@ -18,7 +19,11 @@
             <a href=""
                class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:bg-slate-100 focus:text-slate-900 focus:outline-hidden">Cambiar
                 Password</a>
-
+            @if(auth()->user()->subscribed())
+                <a href="{{route('subscription.manage')}}"
+                   class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50
+            focus:bg-slate-100 focus:text-slate-900 focus:outline-hidden">Mi Suscripción</a>
+            @endif
             <form action="{{route('logout.store')}}" method="POST">
                 @csrf
                 <button type="submit"

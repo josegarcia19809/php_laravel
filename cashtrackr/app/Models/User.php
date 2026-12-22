@@ -12,13 +12,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Cashier\Billable;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, Billable;
 
     public function sendEmailVerificationNotification(): void
     {
@@ -41,5 +42,33 @@ class User extends Authenticatable implements MustVerifyEmail
     public function budgets(): HasMany
     {
         return $this->hasMany(Budget::class);
+    }
+
+    public function currentPlan(): ?string
+    {
+        if (!$this->subscribed('default')) {
+            return null;
+        }
+
+        return match (true) {
+            $this->subscribedToPrice(config('services.stripe.price_ai_yearly'), 'default') => 'yearly',
+            $this->subscribedToPrice(config('services.stripe.price_ai_monthly'), 'default') => 'monthly',
+            default => null,
+        };
+    }
+
+    public function isOnMonthlyPlan(): bool
+    {
+        return $this->currentPlan() === 'monthly';
+    }
+
+    public function isOnYearlyPlan(): bool
+    {
+        return $this->currentPlan() === 'yearly';
+    }
+
+    public function isOnFreePlan(): bool
+    {
+        return $this->currentPlan() === null;
     }
 }

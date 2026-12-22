@@ -12,6 +12,7 @@ import ProgressBar from "@/Components/ProgressBar";
 import ExpenseDropdown from "@/Components/ExpenseDropdown";
 import DeleteExpenseModal from "@/Components/DeleteExpenseModal";
 import CashTrackrAgent from "@/Components/CashTrackrAgent";
+import PricingTable from "@/Components/PricingTable";
 
 type ShowProps = {
     budget: Budget;
@@ -48,6 +49,8 @@ const Show = ({budget, categories, spent}: ShowProps) => {
         useExpenseModalStore.getState().setBudget(budget);
         useExpenseModalStore.getState().setCategories(categories);
     }, [budget, categories]);
+
+    //console.log(user)
 
     return (
         <>
@@ -144,7 +147,13 @@ const Show = ({budget, categories, spent}: ShowProps) => {
                 )}
 
             </section>
-            <CashTrackrAgent budgetId={budget.id} name={user.name}/>
+            {user.subscribed ? (
+                <CashTrackrAgent budgetId={budget.id} name={user.user.name} />
+            ) : (
+                <div className="mt-10">
+                    <PricingTable />
+                </div>
+            )}
             <ExpenseModal/>
             <DeleteExpenseModal/>
             <ToastContainer/>

@@ -9,12 +9,12 @@ declare module '@inertiajs/core' {
                 error?: string | null;
             };
 
-            user: { id: number; name: string; email: string };
-            // user: {
-            //     user: { id: number; name: string; email: string };
-            //     subscribed: boolean;
-            //     plan: string | null;
-            // };
+            //user: { id: number; name: string; email: string };
+            user: {
+                user: { id: number; name: string; email: string };
+                subscribed: boolean;
+                plan: string | null;
+            };
         };
     }
 }

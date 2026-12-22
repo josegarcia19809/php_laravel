@@ -28,6 +28,7 @@
         </div>
         <nav class="flex w-full flex-col items-center gap-3 lg:w-auto lg:flex-row lg:gap-4">
             @auth
+                <x-subscription-badge/>
                 <p class="text-center">Bienvenido, {{auth()->user()->name}}</p>
                 <x-dropdown-menu/>
 
