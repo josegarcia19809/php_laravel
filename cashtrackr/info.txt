@@ -1,4 +1,4 @@
-Cashtrackr Laravel: Ajustes del Usuario - Cambiar Password, Email o Nombre
+Cashtrackr Laravel: Añadiendo la Funcionalidad de Olvide Mi Password
 
 
  php artisan serve

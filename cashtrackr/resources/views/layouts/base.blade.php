@@ -24,7 +24,9 @@
 <header class="bg-purple-950 py-5">
     <div class="mx-auto flex w-full max-w-6xl flex-col items-center lg:flex-row lg:justify-between">
         <div class="w-full max-w-100">
-            <img src="{{asset('img/logo.svg')}}" alt="CashTrackr Logo" class="w-full block">
+            <a href="{{route('home')}}">
+                <img src="{{asset('img/logo.svg')}}" alt="CashTrackr Logo" class="w-full block">
+            </a>
         </div>
         <nav class="flex w-full flex-col items-center gap-3 lg:w-auto lg:flex-row lg:gap-4">
             @auth
