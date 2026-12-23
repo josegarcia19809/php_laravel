@@ -8,11 +8,11 @@ type Props = {
 
 export default function SubscriptionDowngrade({ next_billing_date, ends_at }: Props) {
     return (
-        <div className="rounded-xl  bg-indigo-600 p-6 mb-6">
-            <h3 className="text-2xl font-bold mb-1 text-white">
+        <div className="mb-4 rounded-2xl border border-blue-100 bg-blue-50 p-4 shadow-sm sm:p-5">
+            <h3 className="mb-1 text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
                 Estás en el plan Anual
             </h3>
-            <p className="text-white">
+            <p className="text-sm leading-6 text-slate-600 sm:text-base">
                 Si deseas cambiar a mensual, puedes cancelar tu suscripción
                 actual. Mantendrás acceso hasta el {formatDate(ends_at || next_billing_date)} {' '}
                 y después podrás suscribirte al plan mensual.

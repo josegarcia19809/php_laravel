@@ -6,7 +6,7 @@ export default function Plans() {
     return (
         <>
             <Head title="Planes" />
-            <main className="mt-5">
+            <main className="dashboard-main mx-auto mt-4 w-full max-w-5xl">
                 <PricingTable/>
             </main>
 

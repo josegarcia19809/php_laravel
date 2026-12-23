@@ -23,16 +23,16 @@ export default function SubscriptionResume({ ends_at }: Props) {
     };
 
     return (
-        <div className="rounded-xl border-2 border-purple-200 bg-purple-50 p-6">
-            <h3 className="text-xl font-bold mb-2">¿Cambiaste de opinión?</h3>
-            <p className="text-gray-600 mb-4">
+        <div className="rounded-2xl border border-purple-200 bg-purple-50/70 p-4 shadow-sm sm:p-5">
+            <h3 className="mb-2 text-lg font-bold tracking-tight text-slate-900 sm:text-xl">¿Cambiaste de opinión?</h3>
+            <p className="mb-4 text-sm leading-6 text-slate-600 sm:text-base">
                 Aún puedes reactivar tu suscripción antes del{' '}
                 {formatDate(ends_at)} sin cargos adicionales.
             </p>
             <button
                 onClick={resumeSubscription}
                 disabled={loading}
-                className="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg disabled:opacity-50"
+                className="rounded-lg bg-purple-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-purple-800 focus:outline-none focus:ring-4 focus:ring-purple-200 disabled:cursor-not-allowed disabled:opacity-50"
             >
                 {loading ? 'Procesando...' : 'Reactivar suscripción'}
             </button>

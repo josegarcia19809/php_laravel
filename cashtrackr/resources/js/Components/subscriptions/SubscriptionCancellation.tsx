@@ -32,37 +32,37 @@ export default function SubscriptionCancellation({ next_billing_date }: Props) {
 
     return (
         (
-            <div className="rounded-xl  bg-red-600 p-6">
-                <h3 className="text-2xl font-bold mb-1 text-white">
+            <div className="rounded-2xl border border-red-200 bg-white p-4 shadow-sm sm:p-5">
+                <h3 className="mb-1 text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
                     Cancelar Suscripción
                 </h3>
-                <p className="text-white mb-4">
+                <p className="mb-4 text-sm leading-6 text-slate-600 sm:text-base">
                     Mantendrás acceso al Asistente AI hasta el final del periodo pagado {formatDate(next_billing_date)}. Después se cancelará automáticamente sin más cobros.
                 </p>
 
                 {!confirmCancel ? (
                     <button
                         onClick={() => setConfirmCancel(true)}
-                        className="bg-red-700 hover:bg-red-800 text-white font-bold py-3 px-6 rounded-lg disabled:opacity-50 cursor-pointer"
+                        className="cursor-pointer rounded-lg bg-red-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-red-800 focus:outline-none focus:ring-4 focus:ring-red-200 disabled:cursor-not-allowed disabled:opacity-50"
 
                     >
                         Cancelar mi suscripción
                     </button>
                 ) : (
-                    <div className="bg-white rounded-lg p-4 border border-red-300">
-                        <p className="font-bold mb-3">¿Estás seguro?</p>
-                        <div className="flex gap-3">
+                    <div className="rounded-xl border border-red-200 bg-red-50/70 p-4">
+                        <p className="mb-3 text-sm font-semibold text-slate-800">¿Estás seguro?</p>
+                        <div className="flex flex-col gap-2 sm:flex-row">
                             <button
                                 onClick={cancelSubscription}
                                 disabled={loading}
-                                className="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded disabled:opacity-50"
+                                className="rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-800 focus:outline-none focus:ring-4 focus:ring-red-200 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {loading ? 'Cancelando...' : 'Sí, cancelar'}
                             </button>
                             <button
                                 onClick={() => setConfirmCancel(false)}
                                 disabled={loading}
-                                className="bg-gray-200 hover:bg-gray-300 font-bold py-2 px-4 rounded"
+                                className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 focus:outline-none focus:ring-4 focus:ring-slate-200 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 No, mantener
                             </button>

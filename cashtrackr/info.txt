@@ -1,4 +1,4 @@
-Cashtrackr Laravel: Suscripciones - Reanudar una suscripción cancelada
+Cashtrackr Laravel: Ajustes del Usuario - Cambiar Password, Email o Nombre
 
 
  php artisan serve

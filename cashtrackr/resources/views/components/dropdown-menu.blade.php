@@ -14,9 +14,9 @@
             <a href="{{route('dashboard')}}"
                class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:bg-slate-100 focus:text-slate-900 focus:outline-hidden">Panel
                 de Administración</a>
-            <a href=""
+            <a href="{{route('settings.profile')}}"
                class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:bg-slate-100 focus:text-slate-900 focus:outline-hidden">Ajustes</a>
-            <a href=""
+            <a href="{{route('settings.password')}}"
                class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:bg-slate-100 focus:text-slate-900 focus:outline-hidden">Cambiar
                 Password</a>
             @if(auth()->user()->subscribed())
