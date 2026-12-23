@@ -1,1 +1,1 @@
-Movie API. Laravel: Creación de Controller y trait
+Movie API. Laravel: Retomando proyecto
