@@ -1,1 +1,1 @@
-Movie API. Laravel: Creación de género
+Movie API. Laravel: Patrón repositorio Género y pruebas
