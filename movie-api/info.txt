@@ -1,26 +1,25 @@
-Movie API. Laravel: API usuario, autenticación y JWT
-
-
-CORS
-7 clases • 23 min
+Movie API. Laravel: CORS
 
 Autorización y protección de rutas
-12 clases • 1 h 7 min
+
 
 Caché
-10 clases • 35 min
+
 
 Versionamiento de la API
-10 clases • 39 min
+
 
 Subida de imágenes
-8 clases • 31 min
+
 
 Paginación y manejo de excepciones
-8 clases • 37 min
+
 
 IA en Laravel
-14 clases • 1 h 19 min
+
 
 Despliegue en Railway
-8 clases • 44 min
+
+
+
+curl -I -H "Origin: http://localhost:3000" http://localhost:8000/api/health
