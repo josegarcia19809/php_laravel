@@ -1,4 +1,4 @@
-Movie API. Laravel: API género: búsqueda, filtrado y restauración
+Movie API. Laravel: API Película. Listar, filtrar y ordenar
 
 
 
