@@ -1,4 +1,4 @@
-Movie API. Laravel: API Película. Listar, filtrar y ordenar
+Movie API. Laravel: API Película. Guardad, actualizar y borrar
 
 
 
