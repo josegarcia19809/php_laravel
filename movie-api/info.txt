@@ -1,13 +1,5 @@
-Movie API. Laravel: API Película. Guardad, actualizar y borrar
+Movie API. Laravel: API usuario, autenticación y JWT
 
-
-
-
-API Película
-18 clases • 1 h 57 min
-
-API usuario, autenticación y JWT
-14 clases • 1 h 10 min
 
 CORS
 7 clases • 23 min

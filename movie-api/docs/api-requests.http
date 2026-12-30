@@ -1,6 +1,10 @@
 @baseUrl = http://127.0.0.1:8000/api
 @genreId = 1
 @movieId = 27
+
+# Pega aquí el access_token que devuelve login o register
+@token =  eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL2F1dGg6YXBpL3JlZnJlc2giLCJpYXQiOjE3OTg2NzIzNjUsImV4cCI6MTc5ODY3NjA5NCwibmJmIjoxNzk4NjcyNDk0LCJqdGkiOiJWUGVLZmRqUGptZFRjYjlwIiwic3ViIjoiMyIsInBydiI6IjIzYmQ1Yzg5NDlmNjAwYWRiMzllNzAxYzQwMDg3MmRiN2E1OTc2ZjcifQ.2HUIipFECQmAJ7Q1VqvKCKv7kYE1BCyQ-ORYxkonbVM
+
 GET {{baseUrl}}/health
 Accept: application/json
 
@@ -81,7 +85,9 @@ Accept: application/json
     "rating": 8.1,
     "director": "Ridley Scott",
     "duration": 117,
-    "genre_ids": [6]
+    "genre_ids": [
+        6
+    ]
 }
 
 ### Ver una película
@@ -95,9 +101,64 @@ Accept: application/json
 
 {
     "rating": 9.0,
-    "genre_ids": [6, 8]
+    "genre_ids": [
+        6,
+        8
+    ]
 }
 
 ### Eliminar una película (soft delete)
 DELETE {{baseUrl}}/movies/{{movieId}}
+Accept: application/json
+
+
+### =============================
+### AUTENTICACIÓN (JWT)
+### =============================
+
+
+
+### Registrar un usuario
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Teddy Paz",
+    "email": "teddy@movie-api.test",
+    "password": "password123",
+    "password_confirmation": "password123"
+}
+
+###
+
+### Iniciar sesión
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{
+    "email": "teddy@movie-api.test",
+    "password": "password123"
+}
+
+###
+
+### Ver usuario autenticado (requiere token)
+GET {{baseUrl}}/auth:api/me
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+### Refrescar token (renovar)
+POST {{baseUrl}}/auth:api/refresh
+Authorization: Bearer {{token}}
+Accept: application/json
+
+###
+
+### Cerrar sesión
+POST {{baseUrl}}/auth:api/logout
+Authorization: Bearer {{token}}
 Accept: application/json
