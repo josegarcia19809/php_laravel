@@ -24,7 +24,7 @@ it('returns a single movie on show', function () {
 it('creates a movie with auto slug on store', function () {
     $payload = ['title' => 'Chucky', 'year' => 1988, 'rating' => 8];
 
-    $response = $this->postJson("api/movies", $payload);
+    $response = $this->actingAs(editor(),'api')->postJson("api/movies", $payload);
     $response->assertStatus(201)
         ->assertJsonPath('data.title', 'Chucky')
         ->assertJsonPath('data.slug', 'chucky');
@@ -36,7 +36,7 @@ it('creates a movie with auto slug on store', function () {
 it('modifies a movie with auto slug on update', function () {
     $movie = movie::factory()->create(['title' => 'Chucky', 'year' => 1988, 'rating' => 8]);
 
-    $response = $this->putJson("api/movies/{$movie->id}", ["title" => 'Child\'s Play']);
+    $response = $this->actingAs(editor(),'api')->putJson("api/movies/{$movie->id}", ["title" => 'Child\'s Play']);
     // dd($response->content());
     $response->assertStatus(200)
         ->assertJsonPath('data.title', 'Child\'s Play')
@@ -47,7 +47,7 @@ it('modifies a movie with auto slug on update', function () {
 it('soft deletes a movie on destroy', function () {
     $movie = Movie::factory()->create();
 
-    $this->deleteJson("api/movies/{$movie->id}");
+    $this->actingAs(admin(),'api')->deleteJson("api/movies/{$movie->id}");
 
     $this->assertSoftDeleted('movies', ['id' => $movie->id]);
 });
@@ -61,7 +61,7 @@ it('syncs genres when provided on store', function () {
     $payload = ['title' => 'Test Movie', 'year' => 1988,
         'rating' => 5, 'genre_ids' => $genre_ids];
 
-    $response = $this->postJson("api/movies", $payload);
+    $response = $this->actingAs(editor(),'api')->postJson("api/movies", $payload);
     $response->assertCreated();
 
     $movie = Movie::latest()->first();
@@ -75,7 +75,7 @@ it('validates genre_ids exist on store', function () {
     $payload = ['title' => 'Test Movie', 'year' => 1988,
         'rating' => 5, 'genre_ids' => [999]];
 
-    $response = $this->postJson("api/movies", $payload);
+    $response = $this->actingAs(editor(),'api')->postJson("api/movies", $payload);
     $response->assertUnprocessable()
         ->assertJsonPath('message', 'El campo genre_ids.0 no existe.')
         ->assertJsonValidationErrors(['genre_ids.0']);

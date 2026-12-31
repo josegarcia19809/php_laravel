@@ -1,13 +1,8 @@
-Movie API. Laravel: CORS
-
-Autorización y protección de rutas
-
+Movie API. Laravel: Autorización y protección de rutas
 
 Caché
 
-
 Versionamiento de la API
-
 
 Subida de imágenes
 

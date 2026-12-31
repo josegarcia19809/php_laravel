@@ -61,7 +61,7 @@ it('restores a soft deleted genre', function () {
     $genre = Genre::factory()->create();
     $genre->delete();
 
-    $this->assertSoftDeleted('genres', ['id' => $genre->id]);
+    $this->actingAs(admin(),'api')->assertSoftDeleted('genres', ['id' => $genre->id]);
 
     $this->postJson('api/genres/'.$genre->id.'/restore')->assertStatus(200);
 
